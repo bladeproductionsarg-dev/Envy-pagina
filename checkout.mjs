@@ -287,6 +287,12 @@ async function sendOrder(payment) {
   }
 }
 $("#confirm").onclick = () => sendOrder();
+if (document.documentElement.hasAttribute("data-venta-directa")) {
+  $("#loading").hidden = false;
+  $("#unavailable").hidden = true;
+  await loadCheckout();
+}
+async function loadCheckout() {
 try {
   shop = await api("/api/tienda");
   $("#mode-note").hidden = !shop.demo;
@@ -328,4 +334,5 @@ try {
   $("#unavailable").hidden = false;
 } finally {
   $("#loading").hidden = true;
+}
 }

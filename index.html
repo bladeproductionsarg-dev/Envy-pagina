@@ -39,12 +39,6 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="styles.css" />
     <script>
-      // Consulta temprana de la venta directa: el botón de compra cambia apenas responde el servidor.
-      window.envyShop = location.protocol.startsWith("http")
-        ? fetch("/api/tienda", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-        : Promise.resolve(null);
-    </script>
-    <script>
       // Pantalla de carga con el video de ENVY: una vez por sesión, solo al entrar al Inicio
       // y nunca con movimiento reducido (ahí el emblema queda quieto).
       (function () {

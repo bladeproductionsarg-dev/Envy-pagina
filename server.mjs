@@ -1,6 +1,6 @@
 import express from "express";
 import { DatabaseSync } from "node:sqlite";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -325,6 +325,12 @@ app.post("/api/pedidos", async (req, res) => {
 app.use("/api", (_req, res) =>
   res.status(404).json({ error: "Recurso no encontrado." }),
 );
+// El HTML público es estático. Solo este servidor anuncia la API del mismo origen.
+app.get(/^\/(?:index|tienda|contacto|que-hacemos|quienes-somos|proyectos|checkout)\.html$|^\/$/, (req, res) => {
+  const page = req.path === "/" ? "index.html" : req.path.slice(1);
+  const html = readFileSync(resolve(root, "dist", page), "utf8");
+  res.type("html").send(html.replace('<html lang="es-AR">', '<html lang="es-AR" data-venta-directa>'));
+});
 app.use(express.static(resolve(root, "dist"), { dotfiles: "deny" }));
 app.use((err, _req, res, _next) => {
   const status = err.status || 500;

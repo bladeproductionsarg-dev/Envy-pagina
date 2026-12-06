@@ -213,9 +213,10 @@ renderCart();
 
 async function enableDirectStore() {
   try {
-    const shop = await (window.envyShop ||
-      fetch("/api/tienda", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)));
-    if (!shop) return;
+    const response = await fetch("/api/tienda", { cache: "no-store" });
+    if (!response.ok) return;
+    const shop = await response.json();
+    const catalog = await import("./catalog.mjs");
     document.body.classList.add("is-direct");
     // Primero el botón de la portada, sin esperar al catálogo.
     const primary = document.querySelector(".hero-buy .button");
@@ -231,7 +232,6 @@ async function enableDirectStore() {
     if (buyNote) buyNote.textContent = shop.stock
       ? "Retirá en Santos Lugares o recibí tu A Tag sin cargo en CABA."
       : "A Tag agotado para venta directa.";
-    const catalog = await import("./catalog.mjs");
     direct = true;
     priceFor = catalog.unitPrice;
     config.max = shop.stock;
@@ -241,7 +241,7 @@ async function enableDirectStore() {
     renderCart();
   } catch { /* La publicación externa sigue disponible en el alojamiento estático. */ }
 }
-if (location.protocol.startsWith("http") || window.envyShop) enableDirectStore();
+if (document.documentElement.hasAttribute("data-venta-directa")) enableDirectStore();
 
 // ===== Movimiento del A Tag =====
 // Cuadros transparentes del giro real (assets/tag/giro-00 … giro-52): 00 es el frente en

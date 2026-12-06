@@ -76,6 +76,8 @@ Todo el movimiento se dibuja con imágenes transparentes sobre el azul noche de 
 
 En alojamiento estático (GitHub Pages, Sites) la compra continúa en Mercado Libre; con `server.mjs` responde `/api/tienda` y la página pasa a compra directa (`body.is-direct`). Los textos que dependen de eso van en pares `<span class="only-static">` / `<span class="only-direct">`: precio de la ficha de A Tag, texto bajo el botón, cinta, «Elegí la cantidad», envío, seguridad y pago. Al cambiar una condición comercial, revisar los dos.
 
+En la web pública, la cantidad solo estima el total de referencia. La publicación de Mercado Libre define su propia cantidad, stock y entrega. El carrito y el checkout de ENVY se habilitan exclusivamente cuando el servidor Node sirve el documento con el atributo `data-venta-directa`. Abrir el HTML estático no consulta la API. Las condiciones para empresas y las especificaciones pendientes se encuentran buscando `{{COMPLETAR:` en los HTML.
+
 ### Imágenes livianas y vista al compartir
 
 Las miniaturas usan versiones chicas (`favicon-64.png`, `apple-touch-icon.png`, `logo-96.png`, `a-tag-kit-thumb.webp`, `a-tag-front-thumb.webp`); los PNG originales quedan en `assets/` sin cargarse. `assets/og-envy.jpg` (1200 × 630) es la imagen que muestran WhatsApp y las redes al compartir el link (metas `og:` en `index.html`, con la dirección de GitHub Pages).

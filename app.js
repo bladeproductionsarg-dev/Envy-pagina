@@ -232,6 +232,7 @@ async function enableDirectStore() {
     for (const link of [primary, adBuy, checkout].filter(Boolean)) {
       link.href = "checkout.html";
       link.removeAttribute("target");
+      link.removeAttribute("aria-describedby");
       link.removeAttribute("data-event");
       link.textContent = "Comprar en ENVY";
     }

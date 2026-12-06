@@ -115,7 +115,7 @@
       </nav>
       <small>© <span id="year"></span> ENVY · Seguridad y domótica.</small>
     </footer>
-    <a class="wa-float" href="https://wa.me/5491162732505?text=Hola%20ENVY%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" data-event="whatsapp_click" data-placement="flotante" aria-label="Escribir a ENVY por WhatsApp">
+    <a class="wa-float" href="https://wa.me/5491162732505?text=Hola%20ENVY%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener" data-event="whatsapp_click" data-placement="flotante" aria-label="Escribir a ENVY por WhatsApp" aria-describedby="externo-whatsapp-pestana">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.4c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.5.7c.2.1.4.2.4.4 0 .4-.1 1.1-.6 1.5-.5.4-1.3.7-2.3.4a8 8 0 0 1-5.3-5.1c-.3-1 0-1.8.4-2.5Z" fill="currentColor"/></svg>
       <span>WhatsApp</span>
     </a>
@@ -136,7 +136,7 @@
         href="https://articulo.mercadolibre.com.ar/MLA-2282184321"
         target="_blank"
         rel="noopener"
-        >Comprar en Mercado Libre</a
+         aria-describedby="externo-mercado-libre-pestana">Comprar en Mercado Libre</a
       >
     </dialog>
     <dialog id="privacy" aria-labelledby="privacy-heading">
@@ -153,6 +153,8 @@
       </p>
     </dialog>
     <div id="notice" role="status"></div>
+  <span hidden id="externo-whatsapp-pestana">Se abre WhatsApp en otra pestaña.</span>
+    <span hidden id="externo-mercado-libre-pestana">Se abre Mercado Libre en otra pestaña.</span>
   </body>
 </html>
 

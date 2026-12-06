@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#070D18" />
+    <meta name="description" content="Revisá tu pedido de A Tag, la entrega y los medios de pago habilitados en ENVY." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Finalizar compra | ENVY" />
+    <meta property="og:description" content="Revisá tu pedido de A Tag y las opciones de entrega y pago." />
+    <meta property="og:url" content="https://envy.com.ar/checkout.html" />
+    <meta property="og:image" content="https://envy.com.ar/assets/og-envy.jpg" />
     <title>Finalizar compra | ENVY</title>
     <style>html{background:#070d18}</style>
     <script>
@@ -42,7 +48,7 @@
         <a
           class="button"
           href="https://articulo.mercadolibre.com.ar/MLA-2282184321"
-          >Ver en Mercado Libre</a
+           aria-describedby="externo-mercado-libre">Ver en Mercado Libre</a
         >
       </div>
       <div class="purchase-grid" id="purchase" hidden>
@@ -224,9 +230,10 @@
       <noscript
         >Activá JavaScript para usar el carrito.
         <a href="https://articulo.mercadolibre.com.ar/MLA-2282184321"
-          >Ver A Tag en Mercado Libre</a
+           aria-describedby="externo-mercado-libre">Ver A Tag en Mercado Libre</a
         >.</noscript
       >
     </main>
+  <span hidden id="externo-mercado-libre">Se abre Mercado Libre.</span>
   </body>
 </html>

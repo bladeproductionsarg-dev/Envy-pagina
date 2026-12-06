@@ -8,6 +8,24 @@
       name="description"
       content="Tienda de ENVY: A Tag, localizador de objetos con llavero. Precios por cantidad, tutorial y compra."
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "A Tag con llavero",
+        "image": "https://envy.com.ar/assets/a-tag-kit.png",
+        "description": "Localizador de objetos con llavero incluido.",
+        "offers": {
+          "@type": "Offer",
+          "price": 20000,
+          "priceCurrency": "ARS",
+          "url": "https://articulo.mercadolibre.com.ar/MLA-2282184321",
+          "seller": {
+            "@id": "https://envy.com.ar/#empresa"
+          }
+        }
+      }
+    </script>
     <title>Tienda · A Tag para llaves y mochilas | ENVY</title>
     <!-- Vista previa al compartir el link (WhatsApp, redes). La imagen necesita una dirección absoluta. -->
     <meta property="og:type" content="website" />
@@ -116,7 +134,7 @@
         </div>
         <div class="hero-buy">
           <a class="button" href="https://articulo.mercadolibre.com.ar/MLA-2282184321"
-            data-event="mercadolibre_click" data-placement="portada">Comprar en Mercado Libre<span aria-hidden="true">↗</span></a>
+            data-event="mercadolibre_click" data-placement="portada" aria-describedby="externo-mercado-libre">Comprar en Mercado Libre<span aria-hidden="true">↗</span></a>
           <p>Envíos a todo el país a través de Mercado Libre. Ingresá tu código postal en la publicación para ver cobertura, costo y fecha de entrega.</p>
         </div>
       </section>
@@ -131,7 +149,7 @@
             <strong class="unit-price">$ 20.000 ARS</strong>
           </div>
           <a class="button ad-buy" href="https://articulo.mercadolibre.com.ar/MLA-2282184321"
-            data-event="mercadolibre_click" data-placement="anuncio">Comprar en Mercado Libre<span aria-hidden="true">↗</span></a>
+            data-event="mercadolibre_click" data-placement="anuncio" aria-describedby="externo-mercado-libre">Comprar en Mercado Libre<span aria-hidden="true">↗</span></a>
         </div>
         <!-- Bucle en silencio del A Tag con su llavero (foto real del anuncio, sobre azul noche).
              Sin controles ni sonido; con movimiento reducido, modo claro o si el video falla queda la imagen fija. -->
@@ -191,7 +209,7 @@
             </div>
           </div>
           </div>
-          <a class="text-link" href="https://articulo.mercadolibre.com.ar/MLA-2282184321">Consultar el modelo en Mercado Libre</a>
+          <a class="text-link" href="https://articulo.mercadolibre.com.ar/MLA-2282184321" aria-describedby="externo-mercado-libre">Consultar el modelo en Mercado Libre</a>
       </section>
       <section id="funciona" class="section how">
         <div class="guide">
@@ -309,7 +327,7 @@
             </select>
             <p>Total de referencia: <output for="market-units" id="market-total">$ 20.000 ARS</output></p>
           </div>
-          <a class="button" href="https://articulo.mercadolibre.com.ar/MLA-2282184321" data-event="mercadolibre_click" data-placement="cantidad">Continuar en Mercado Libre ↗</a>
+          <a class="button" href="https://articulo.mercadolibre.com.ar/MLA-2282184321" data-event="mercadolibre_click" data-placement="cantidad" aria-describedby="externo-mercado-libre">Continuar en Mercado Libre ↗</a>
         </div>
         <div class="packs" id="packs"></div>
         <p><a class="text-link" href="contacto.html#empresas">¿Comprás para tu empresa? Consultá por cantidad y factura.</a></p>
@@ -334,7 +352,7 @@
             rel="noopener"
             data-event="mercadolibre_click"
             data-placement="seguridad"
-            >Ver en Mercado Libre</a
+             aria-describedby="externo-mercado-libre-pestana">Ver en Mercado Libre</a
           >
         </div>
         <div class="trust-grid reveal">
@@ -447,7 +465,7 @@
       </nav>
       <small>© <span id="year"></span> ENVY · Seguridad y domótica.</small>
     </footer>
-    <a class="wa-float" href="https://wa.me/5491162732505?text=Hola%20ENVY%2C%20quiero%20consultar%20por%20A%20Tag." target="_blank" rel="noopener" data-event="whatsapp_click" data-placement="flotante" aria-label="Escribir a ENVY por WhatsApp">
+    <a class="wa-float" href="https://wa.me/5491162732505?text=Hola%20ENVY%2C%20quiero%20consultar%20por%20A%20Tag." target="_blank" rel="noopener" data-event="whatsapp_click" data-placement="flotante" aria-label="Escribir a ENVY por WhatsApp" aria-describedby="externo-whatsapp-pestana">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.4c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.5.7c.2.1.4.2.4.4 0 .4-.1 1.1-.6 1.5-.5.4-1.3.7-2.3.4a8 8 0 0 1-5.3-5.1c-.3-1 0-1.8.4-2.5Z" fill="currentColor"/></svg>
       <span>WhatsApp</span>
     </a>
@@ -468,7 +486,7 @@
         href="https://articulo.mercadolibre.com.ar/MLA-2282184321"
         target="_blank"
         rel="noopener"
-        >Comprar en Mercado Libre</a
+         aria-describedby="externo-mercado-libre-pestana">Comprar en Mercado Libre</a
       >
     </dialog>
     <dialog id="privacy" aria-labelledby="privacy-heading">
@@ -485,6 +503,9 @@
       </p>
     </dialog>
     <div id="notice" role="status"></div>
+  <span hidden id="externo-mercado-libre">Se abre Mercado Libre.</span>
+    <span hidden id="externo-mercado-libre-pestana">Se abre Mercado Libre en otra pestaña.</span>
+    <span hidden id="externo-whatsapp-pestana">Se abre WhatsApp en otra pestaña.</span>
   </body>
 </html>
 

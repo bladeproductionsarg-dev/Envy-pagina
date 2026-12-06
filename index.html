@@ -56,7 +56,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="styles.css" />
     <script>
-      // Pantalla de carga con el video de ENVY: una vez por sesión, solo al entrar al Inicio
+      // Animación del emblema de ENVY: una vez por sesión, solo al entrar al Inicio
       // y nunca con movimiento reducido (ahí el emblema queda quieto).
       (function () {
         var seen = false;
@@ -64,7 +64,7 @@
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         document.documentElement.classList.add("motion");
         if (seen) return;
-        document.documentElement.classList.add("video-intro");
+        document.documentElement.classList.add("brand-intro");
         try { sessionStorage.setItem("envy-intro", "1"); } catch (e) {}
       })();
     </script>
@@ -72,50 +72,12 @@
   </head>
   <body class="page-inicio">
     <dialog class="site-intro" id="site-intro" aria-label="Intro de ENVY">
-      <video class="site-intro-video" muted playsinline preload="auto" aria-hidden="true"></video>
+      <div class="intro-stage" aria-hidden="true"></div>
       <form class="intro-skip" method="dialog">
         <button type="submit" autofocus>Omitir intro <span aria-hidden="true">→</span></button>
       </form>
     </dialog>
-    <script>
-      (function () {
-        var root = document.documentElement;
-        var intro = document.getElementById("site-intro");
-        var video = intro.querySelector("video");
-        if (!root.classList.contains("video-intro") || typeof intro.showModal !== "function" ||
-            (location.hash && location.hash !== "#inicio")) {
-          root.classList.remove("video-intro");
-          intro.remove();
-          return;
-        }
-        // Pantalla vertical (celular): versión 9:16. Horizontal: versión 1920×1080.
-        var vertical = matchMedia("(max-aspect-ratio: 1/1)").matches;
-        video.poster = vertical ? "assets/envy-intro-portada-9x16.webp" : "assets/envy-intro-portada.webp";
-        video.src = vertical ? "assets/envy-intro-9x16.mp4" : "assets/envy-intro.mp4";
-        var done = false;
-        function finish() {
-          if (done) return;
-          done = true;
-          intro.classList.add("is-leaving");
-          setTimeout(function () { if (intro.open) intro.close(); }, 650);
-        }
-        intro.addEventListener("close", function () {
-          done = true;
-          video.pause();
-          root.classList.remove("video-intro");
-          intro.remove();
-        }, { once: true });
-        intro.showModal();
-        // Si con conexión lenta no arranca en 3,5 s, la página se muestra igual.
-        var slow = setTimeout(finish, 3500);
-        video.addEventListener("playing", function () { clearTimeout(slow); }, { once: true });
-        video.addEventListener("ended", finish);
-        video.addEventListener("error", finish);
-        setTimeout(finish, 12000);
-        var p = video.play();
-        if (p && p.catch) p.catch(finish);
-      })();
-    </script>
+
     <a class="skip" href="#principal">Ir al contenido</a>
     <header>
       <a class="brand" href="index.html" aria-label="ENVY, inicio"
@@ -270,6 +232,22 @@
   <span hidden id="externo-whatsapp">Se abre WhatsApp.</span>
     <span hidden id="externo-whatsapp-pestana">Se abre WhatsApp en otra pestaña.</span>
     <span hidden id="externo-mercado-libre-pestana">Se abre Mercado Libre en otra pestaña.</span>
+  <script>
+      (() => {
+        const intro = document.querySelector("#site-intro");
+        if (!document.documentElement.classList.contains("brand-intro") ||
+            (location.hash && location.hash !== "#inicio") || !intro.showModal) {
+          intro.remove();
+          return;
+        }
+        const mark = document.querySelector(".company-visual svg").cloneNode(true);
+        mark.setAttribute("class", "intro-mark");
+        intro.querySelector(".intro-stage").append(mark);
+        intro.addEventListener("close", () => intro.remove(), { once: true });
+        intro.showModal();
+        setTimeout(() => { if (intro.open) intro.close(); }, 1850);
+      })();
+    </script>
   </body>
 </html>
 

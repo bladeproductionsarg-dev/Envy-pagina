@@ -335,19 +335,15 @@ header .brand:hover .brand-glow {
 .section {
   padding: 100px 7%;
 }
-.feature {
-  display: flex;
-  gap: 20px;
-  border-top: 1px solid var(--line);
-  padding: 22px 0;
+.product-note {
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
 }
-.feature h3 {
-  font-size: 17px;
-}
-.feature p {
-  font-size: 14px;
-  margin-top: 7px;
-}
+.product-note h3 { font-size: clamp(18px, 1.6vw, 23px); line-height: 1.25; }
+.product-note p { color: var(--muted); margin-top: 12px; }
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -1106,7 +1102,7 @@ body:not(.is-direct) #cart-open, .packs:empty { display: none; }
 .notes-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 34px;
+  gap: 16px;
   margin-bottom: 22px;
 }
 
@@ -1860,7 +1856,7 @@ body:has(header.menu-open) .wa-float { display: none; }
 .whatsapp-cta { margin-top: 26px; background: #287b4b; color: #fff; }
 .whatsapp-cta:hover { background: #2f8f58; }
 
-/* ----- Pantalla de carga: video de ENVY (solo en Inicio, una vez por sesión) ----- */
+/* Entrada de marca: una sola escena que se adapta al viewport. */
 .site-intro[open] {
   position: fixed;
   inset: 0;
@@ -1876,16 +1872,34 @@ body:has(header.menu-open) .wa-float { display: none; }
   border: 0;
   background: #030a14;
   color: #fff;
-  transition: opacity 0.65s ease;
+  animation: intro-exit 1.8s both;
 }
-.site-intro::backdrop { background: #030a14; }
-.site-intro.is-leaving { opacity: 0; }
-html:has(.site-intro[open]) { overflow: hidden; }
-.site-intro-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.site-intro::backdrop { background: transparent; }
+.intro-stage {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(65vmin, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #142942, transparent 70%);
 }
+.intro-stage::before {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  border: 1px solid #8cadce38;
+  border-radius: 50%;
+  animation: intro-ring 1.45s ease-out both;
+}
+.intro-mark { width: 64%; height: auto; animation: intro-arrive .9s ease-out both; }
+.intro-mark .piece { fill: #213b5c; stroke: #829bb6; stroke-width: 2; }
+.intro-mark .emblem-orange { fill: #ff913f; }
+.intro-mark .emblem-green { fill: #4aad76; }
+.intro-mark .emblem-glint { display: none; }
+@keyframes intro-ring { from { opacity: 0; transform: scale(.82); } to { opacity: .8; transform: scale(1); } }
+@keyframes intro-arrive { from { opacity: 0; transform: scale(.93); } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-exit { 0%, 69% { opacity: 1; } 100% { opacity: 0; } }
 .intro-skip {
   position: absolute;
   right: max(18px, env(safe-area-inset-right));

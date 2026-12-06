@@ -922,6 +922,10 @@ video:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
   display: none !important;
 }
 /* Textos según cómo se compra: estático (Mercado Libre) o tienda directa con servidor */
+body:not(.is-direct) #cart-open, .packs:empty { display: none; }
+.market-selection { margin: 1rem 0 2rem; }
+.market-selection select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--muted); border-radius: .5rem; padding: .5rem; }
+.market-selection p { margin: .5rem 0 1rem; }
 .only-direct { display: none !important; }
 .is-direct .only-direct { display: inline !important; }
 .is-direct .only-static { display: none !important; }

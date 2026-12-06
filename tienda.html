@@ -296,8 +296,20 @@
             <h2>Elegí la cantidad</h2>
           </div>
           <p>
-            <span class="only-direct">Precio por unidad según la cantidad total de A Tag del pedido.</span><span class="only-static">Totales de referencia. En Mercado Libre elegís de nuevo la cantidad.</span>
+            <span class="only-direct">Precio por unidad según la cantidad total de A Tag del pedido.</span><span class="only-static">Calculá el total de referencia. Al abrir Mercado Libre, elegí allí la cantidad y el medio de pago.</span>
           </p>
+        </div>
+        <div class="only-static market-selection">
+          <div id="estimate" hidden>
+            <label for="market-units">Cantidad para calcular el total</label>
+            <select id="market-units">
+              <option value="1">1 unidad</option>
+              <option value="2">2 unidades</option>
+              <option value="4">4 unidades</option>
+            </select>
+            <p>Total de referencia: <output for="market-units" id="market-total">$ 20.000 ARS</output></p>
+          </div>
+          <a class="button" href="https://articulo.mercadolibre.com.ar/MLA-2282184321" data-event="mercadolibre_click" data-placement="cantidad">Continuar en Mercado Libre ↗</a>
         </div>
         <div class="packs" id="packs"></div>
         <div class="shipping">
@@ -404,7 +416,7 @@
           <details>
             <summary>¿Cómo compro y recibo mi pedido?</summary>
             <p>
-              En la tienda directa elegís cantidad, entrega y forma de pago. Podés retirar en Santos Lugares o pedir envío gratis a CABA. Si preferís Mercado Libre, elegís la cantidad en esa plataforma.
+              <span class="only-static">Elegí la cantidad y confirmá el envío y el pago en Mercado Libre.</span><span class="only-direct">Elegí cantidad, entrega y pago en ENVY. Si preferís Mercado Libre, elegí las unidades en esa plataforma.</span>
             </p>
           </details>
         </div>

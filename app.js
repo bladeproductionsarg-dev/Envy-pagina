@@ -69,8 +69,8 @@ function renderCart() {
 }
 function renderPacks() {
  const packs = document.querySelector("#packs");
- if (!packs) return; // solo la tienda tiene paquetes
- packs.innerHTML = (direct ? [1, 6, 15] : [1, 2, 4])
+ if (!packs || !direct) return; // solo la tienda tiene paquetes
+ packs.innerHTML = [1, 6, 15]
   .map((units) => {
     const label = units === 1 ? "1 unidad" : units + " unidades";
     return `<article class="pack">
@@ -89,7 +89,15 @@ document.querySelectorAll("[data-add]").forEach((button) =>
   }),
 );
 }
-renderPacks();
+const units = document.querySelector("#market-units");
+if (units) {
+  const updateEstimate = () => {
+    document.querySelector("#market-total").value = money(Number(units.value) * config.price) + " ARS";
+  };
+  units.addEventListener("change", updateEstimate);
+  updateEstimate();
+  document.querySelector("#estimate").hidden = false;
+}
 document
   .querySelector("#cart-open")
   .addEventListener("click", () => openDialog(cart));
@@ -209,7 +217,6 @@ if (
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 }
 document.querySelector("#year").textContent = new Date().getFullYear();
-renderCart();
 
 async function enableDirectStore() {
   try {
@@ -233,6 +240,7 @@ async function enableDirectStore() {
       ? "Retirá en Santos Lugares o recibí tu A Tag sin cargo en CABA."
       : "A Tag agotado para venta directa.";
     direct = true;
+    checkout.textContent = "Continuar con mi pedido en ENVY";
     priceFor = catalog.unitPrice;
     config.max = shop.stock;
     quantity = Math.min(quantity, shop.stock);

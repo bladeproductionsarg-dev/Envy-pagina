@@ -1413,7 +1413,7 @@ body:not(.is-direct) #cart-open, .packs:empty { display: none; }
 .areas-head h2 { max-width: 12ch; }
 .area { border-top: 1px solid var(--line); }
 .area:last-child { border-bottom: 1px solid var(--line); }
-.area h3 { font-size: inherit; letter-spacing: 0; }
+.area h2 { font-size: inherit; letter-spacing: 0; }
 .area button {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -1905,3 +1905,9 @@ html:has(.site-intro[open]) { overflow: hidden; }
 }
 .intro-skip button:hover { border-color: var(--orange); color: var(--orange); }
 .intro-skip button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Variantes de los acentos para lectura sobre superficies claras. */
+html:not(.dark) :is(.contact, .about, .related, .directory, .areas, .store-head, .guide-intro, .section-head) .eyebrow,
+html:not(.dark) :is(.dir-num, .area-num, .todo span) { color: #95450a; }
+html:not(.dark) .status--live { color: #20673d; }
+.dark .step > span { color: #7ed3a2; }

@@ -76,8 +76,8 @@ function renderPacks() {
     return `<article class="pack">
       <h3>${label}</h3>
       <div class="pack-price">${money(units * priceFor(units))} <small>ARS</small></div>
-      <p>${direct ? money(priceFor(units)) + " por unidad" : "Total de referencia"}</p>
-      <button class="button secondary" data-add="${units}" ${direct && units>config.max ? "disabled" : ""}>Sumar ${label} al carrito</button>
+      <p>${money(priceFor(units))} por unidad</p>
+      <button class="button secondary" data-add="${units}" ${units > config.max ? "disabled" : ""}>Sumar ${label} al carrito</button>
     </article>`;
   })
   .join("");
@@ -185,9 +185,9 @@ const states = [
   "A Tag asociado a tu mochila · Demo",
   "Ubicación disponible · Demo",
 ];
-document.querySelectorAll("[data-step]").forEach((button) =>
+document.querySelectorAll("button[data-step]").forEach((button) =>
   button.addEventListener("click", () => {
-    document.querySelectorAll("[data-step]").forEach((item) => {
+    document.querySelectorAll("button[data-step]").forEach((item) => {
       item.classList.toggle("active", item === button);
       item.setAttribute("aria-pressed", String(item === button));
     });
@@ -456,6 +456,7 @@ function drawFrame(ctx, position) {
   if (!items.length) return;
   function set(item, open) {
     item.classList.toggle("is-open", open);
+    item.querySelector(".area-body").inert = !open;
     item.querySelector("button").setAttribute("aria-expanded", String(open));
   }
   items.forEach((item, i) => {
@@ -479,6 +480,7 @@ function drawFrame(ctx, position) {
     header.classList.toggle("menu-open", open);
     button.setAttribute("aria-expanded", String(open));
     label.textContent = open ? "Cerrar" : "Menú";
+    button.setAttribute("aria-label", open ? "Cerrar menú principal" : "Menú principal");
   }
   button.addEventListener("click", () => set(!header.classList.contains("menu-open")));
   document.addEventListener("keydown", (e) => {

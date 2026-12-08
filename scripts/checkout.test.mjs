@@ -10,7 +10,7 @@ import { unitPrice } from "../catalog.mjs";
 
 test("Tramos comerciales acordados", () => {
   assert.deepEqual(
-    [1, 5, 6, 14, 15, 40].map(unitPrice),
+    [1, 5, 6, 10, 11, 40].map(unitPrice),
     [20000, 20000, 17500, 17500, 15000, 15000],
   );
 });

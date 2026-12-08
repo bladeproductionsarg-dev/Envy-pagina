@@ -70,7 +70,7 @@ function renderCart() {
 function renderPacks() {
  const packs = document.querySelector("#packs");
  if (!packs || !direct) return; // solo la tienda tiene paquetes
- packs.innerHTML = [1, 6, 15]
+ packs.innerHTML = [1, 6, 11]
   .map((units) => {
     const label = units === 1 ? "1 unidad" : units + " unidades";
     return `<article class="pack">

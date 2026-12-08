@@ -14,7 +14,7 @@ El logo iluminado conserva la imagen aportada por el propietario. Su entrada uti
 
 Con Node 24 o superior, ejecutar `npm ci`, `npm run build` y `npm start`. El servidor abre en http://127.0.0.1:5177. El modo predeterminado es de prueba. Usa pedidos y stock separados, datos ficticios y pagos simulados.
 
-La venta directa comienza con 40 unidades. El precio del pedido completo depende de la cantidad: 1–5 a $20.000 por unidad, 6–14 a $17.500 y 15 o más a $15.000. El catálogo está en `catalog.mjs`. Retiro en Santos Lugares y entrega gratuita en CABA. La zona de envío se valida en el servidor. Las localidades del conurbano quedan pendientes de confirmación.
+La venta directa comienza con 40 unidades. El precio del pedido completo depende de la cantidad: 1–5 a $20.000 por unidad, 6–10 a $17.500 y 11 o más a $15.000. El catálogo está en `catalog.mjs`. Retiro en Santos Lugares y entrega gratuita en CABA. La zona de envío se valida en el servidor. Las localidades del conurbano quedan pendientes de confirmación.
 
 El comprador elige la cantidad, entrega y medio de pago en `checkout.html`. El servidor verifica precios y disponibilidad antes de registrar el pedido y descontar inventario en una única transacción. Un reintento con la misma referencia devuelve el pedido existente. El número de pedido permite recuperar el estado mediante el enlace de confirmación. La consulta pública omite los datos de contacto.
 
@@ -76,7 +76,7 @@ Todo el movimiento se dibuja con imágenes transparentes sobre el azul noche de 
 
 En alojamiento estático (GitHub Pages, Sites) la compra continúa en Mercado Libre; con `server.mjs` responde `/api/tienda` y la página pasa a compra directa (`body.is-direct`). Los textos que dependen de eso van en pares `<span class="only-static">` / `<span class="only-direct">`: precio de la ficha de A Tag, texto bajo el botón, cinta, «Elegí la cantidad», envío, seguridad y pago. Al cambiar una condición comercial, revisar los dos.
 
-En la web pública, la cantidad se elige una sola vez en Mercado Libre. La publicación de Mercado Libre define su propia cantidad, stock y entrega. El carrito y el checkout de ENVY se habilitan exclusivamente cuando el servidor Node sirve el documento con el atributo `data-venta-directa`. Abrir el HTML estático no consulta la API. Las condiciones para empresas y las especificaciones pendientes se encuentran buscando `{{COMPLETAR:` en los HTML.
+En la web pública, la cantidad se elige una sola vez en Mercado Libre. La publicación de Mercado Libre define su propia cantidad, stock y entrega. El carrito y el checkout de ENVY se habilitan exclusivamente cuando el servidor Node sirve el documento con el atributo `data-venta-directa`. Abrir el HTML estático no consulta la API. ENVY emite factura C. El propietario confirma compatibilidad con iPhone y Android, pila de reloj CR y autonomía estimada de 365 días.
 
 ### Imágenes livianas y vista al compartir
 

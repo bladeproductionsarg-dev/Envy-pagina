@@ -2,7 +2,7 @@
 export const tiers = [
   { from: 1, price: 20000 },
   { from: 6, price: 17500 },
-  { from: 15, price: 15000 },
+  { from: 11, price: 15000 },
 ];
 export const deliveryZones = ["Ciudad Autónoma de Buenos Aires"];
 export function unitPrice(quantity) {

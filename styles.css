@@ -1923,3 +1923,17 @@ html:not(.dark) :is(.contact, .about, .related, .directory, .areas, .store-head,
 html:not(.dark) :is(.dir-num, .area-num, .todo span) { color: #95450a; }
 html:not(.dark) .status--live { color: #20673d; }
 .dark .step > span { color: #7ed3a2; }
+
+@media (max-width: 700px), (max-height: 520px) {
+  #cart[open] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-height: calc(100dvh - 24px);
+    padding: 16px;
+    gap: 12px;
+  }
+  #cart .dialog-head, #cart .fine, #cart #checkout { flex: none; margin: 0; }
+  #cart-body { min-height: 0; overflow-y: auto; padding: 6px; }
+  #cart #checkout, #cart .quantity button { min-width: 44px; min-height: 44px; }
+}

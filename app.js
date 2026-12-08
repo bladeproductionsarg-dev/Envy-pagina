@@ -89,15 +89,6 @@ document.querySelectorAll("[data-add]").forEach((button) =>
   }),
 );
 }
-const units = document.querySelector("#market-units");
-if (units) {
-  const updateEstimate = () => {
-    document.querySelector("#market-total").value = money(Number(units.value) * config.price) + " ARS";
-  };
-  units.addEventListener("change", updateEstimate);
-  updateEstimate();
-  document.querySelector("#estimate").hidden = false;
-}
 document
   .querySelector("#cart-open")
   .addEventListener("click", () => openDialog(cart));

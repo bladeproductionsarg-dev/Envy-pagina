@@ -76,7 +76,7 @@ Todo el movimiento se dibuja con imágenes transparentes sobre el azul noche de 
 
 En alojamiento estático (GitHub Pages, Sites) la compra continúa en Mercado Libre; con `server.mjs` responde `/api/tienda` y la página pasa a compra directa (`body.is-direct`). Los textos que dependen de eso van en pares `<span class="only-static">` / `<span class="only-direct">`: precio de la ficha de A Tag, texto bajo el botón, cinta, «Elegí la cantidad», envío, seguridad y pago. Al cambiar una condición comercial, revisar los dos.
 
-En la web pública, la cantidad solo estima el total de referencia. La publicación de Mercado Libre define su propia cantidad, stock y entrega. El carrito y el checkout de ENVY se habilitan exclusivamente cuando el servidor Node sirve el documento con el atributo `data-venta-directa`. Abrir el HTML estático no consulta la API. Las condiciones para empresas y las especificaciones pendientes se encuentran buscando `{{COMPLETAR:` en los HTML.
+En la web pública, la cantidad se elige una sola vez en Mercado Libre. La publicación de Mercado Libre define su propia cantidad, stock y entrega. El carrito y el checkout de ENVY se habilitan exclusivamente cuando el servidor Node sirve el documento con el atributo `data-venta-directa`. Abrir el HTML estático no consulta la API. Las condiciones para empresas y las especificaciones pendientes se encuentran buscando `{{COMPLETAR:` en los HTML.
 
 ### Imágenes livianas y vista al compartir
 
